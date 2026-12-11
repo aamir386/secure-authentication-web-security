@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Members area</h1>
+<div class="msg ok">You are signed in.</div>
+<table>
+  <tr><th>Username</th><td>{{ user }}</td></tr>
+  <tr><th>Role</th><td>{{ role }}</td></tr>
+  <tr><th>Session id (cookie)</th><td><code>{{ sid }}</code></td></tr>
+</table>
+{% if mode == 'insecure' %}
+<p style="margin-top:14px;color:#b3261e">Notice the session id is a small, predictable number.</p>
+{% else %}
+<p style="margin-top:14px;color:#1e7d34">The session id is long and random, and was issued only after both factors passed.</p>
+{% endif %}
+{% endblock %}

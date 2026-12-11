@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Member Portal</h1>
+<p>Local lab for the CCY4104 Web Security project: <b>Secure Authentication</b>.</p>
+{% if mode == 'insecure' %}
+<p class="msg">This version has <b>weak authentication</b>: plain-text passwords, different error messages, no brute-force limit, predictable sessions and no second factor.</p>
+{% else %}
+<p class="msg ok">This version uses <b>hashed passwords, a generic error, brute-force lockout, random sessions regenerated on login, and a TOTP second factor (MFA)</b>.</p>
+{% endif %}
+{% if user %}<p>Signed in as <b>{{ user }}</b>. <a href="/members">Go to members area</a></p>
+{% else %}<p><a href="/login">Sign in</a> to reach the members area.</p>{% endif %}
+{% endblock %}
